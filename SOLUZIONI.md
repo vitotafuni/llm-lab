@@ -88,6 +88,18 @@ comportamento sbagliato (zero-shot verso 'campo' invece che verso i regali).
 (D,V) coerenti col vocabolario. (3) Da sottopezzi conviene quando non hai
 sinonimi noti ma la parola e' morfologicamente trasparente.
 
+**Lezione 27.** (1) Si': togliendo le parole-funzione (il, la, e, di, ...) la
+media resta con i soli token di contenuto, che portano il tema; il retrieval
+sale perche' le stopword, comuni a TUTTI i gruppi, spingono i vettori verso una
+direzione condivisa (e' l'anisotropia della parte B in miniatura). (2) tau
+piccola (0.01) rende la loss molto ripida: separa nettamente ma e' instabile
+(gradiente numerico rumoroso); tau grande (1.0) ammorbidisce e separa meno. Il
+coseno intra-gruppo cresce e l'inter-gruppo cala man mano che l'InfoNCE lavora.
+(3) No: la media dei token di "il re ama la regina" e "il re NON ama la regina"
+e' quasi identica (una parola su sei), il coseno resta altissimo e l'embedding
+NON distingue la negazione. E' il limite noto della ricerca semantica e il
+motivo per cui il RAG a volte recupera il documento col significato opposto.
+
 ## Modulo 3
 
 **Lezione 14.** (1) Domande mai viste: il modello va quasi a caso -- con 6
@@ -141,6 +153,16 @@ problema. (2) Il tempo segue le operazioni a grandi n (a piccoli n dominano
 gli overhead Python). (3) Sliding window: costo e memoria costanti, ma il
 modello non "vede" piu' l'inizio: e' il trade-off dei contesti lunghi reali.
 
+**Lezione 28.** (1) Si': a T=10 la distribuzione del maestro e' quasi uniforme,
+i soft target 'annegano' il segnale e lo studente peggiora (la loss risale). Il
+punto migliore e' moderato (qui T~1-2): abbastanza da scoprire la coda, non
+tanto da appiattirla. (2) A 4 bit la conoscenza sopravvive quasi tutta: la PTQ
+a 4 bit perde poco (lezione 18) e i soft target restano informativi; a 2 bit il
+maestro degrada e la distillazione eredita il danno. (3) Su questo giocattolo
+il gap D=32->D=8 e' piccolo, quindi il 'teacher assistant' (32->16->8) aggiunge
+poco o nulla rispetto al diretto: il passaggio intermedio aiuta quando il gap
+maestro-studente e' GRANDE (il regime reale). Riportare il numero come viene.
+
 ## Modulo 5
 
 **Lezione 24.** (1) Riproduci: ri-calibrazione totale a 2 bit -> vecchi 0/6.
@@ -149,6 +171,16 @@ stabile). (3) Il piano minimo: Llama-3-8B quantizzato GPTQ 4-bit; dataset
 CounterFact; baseline edit-then-requantize e layer-in-fp (MobiEdit-style);
 metriche efficacy/paraphrase/neighborhood + perplexity su WikiText; ablation
 su ri-calibrazione totale vs selettiva.
+
+**Lezione 29.** (1) Dipende: alcune proprieta' sono piu' 'lineari' di altre.
+Ripeti la parte A (margine intra-inter) sulla nuova coppia: se il margine e'
+piccolo la direzione e' rumore e l'effetto sara' debole/incoerente. (2) No,
+non si sommano linearmente: v1 e v2 non sono ortogonali, quindi la massa e la
+PPL con v1+v2 non sono la somma dei due effetti -- interferiscono, come i delta
+dell'editing quando condividono direzioni. (3) Cambia: applicare la direzione
+ai valori v dell'attention (a monte) si propaga in modo diverso dalla somma
+sulla rappresentazione finale; nei modelli veri il PUNTO di applicazione (quale
+strato) e' una leva potente e molto studiata.
 
 ## Modulo 6
 

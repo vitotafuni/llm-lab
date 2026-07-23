@@ -1,6 +1,6 @@
 # Corso: il mondo LLM da zero, costruendolo
 
-Un corso pratico in 26 lezioni per capire i Large Language Model
+Un corso pratico in 29 lezioni per capire i Large Language Model
 COSTRUENDOLI: ogni concetto e' un file Python eseguibile, in puro NumPy,
 piccolo abbastanza da leggerlo tutto e grande abbastanza da mostrare i
 fenomeni veri (concetti emergenti, forgetting, quantizzazione, harness...).
@@ -40,6 +40,7 @@ arrivano solo dove servono e sono spiegate nell'intestazione di ogni lezione.
 | 11 | memit | L'editing che protegge i fatti vecchi (vincoli + covarianza come scudo). |
 | 12 | benchmark | Lo stress test: nessun metodo vince ovunque, esistono trade-off. |
 | 13 | token_nuovi | Parole mai viste: espandere E e W; init casuale vs intelligente. |
+| 27 | embeddings | Il testo intero come UN vettore: pooling, coseno, anisotropia, training contrastivo (InfoNCE). Chiude il cerchio del RAG (lezione 09). |
 
 ### Modulo 3 — Da modello ad assistente
 | # | Lezione | Cosa impari |
@@ -57,12 +58,14 @@ arrivano solo dove servono e sono spiegate nell'intestazione di ogni lezione.
 | 20 | livelli | A parita' di bit conta DOVE metti i livelli: uniforme vs k-means vs vettoriale. |
 | 21 | cpu_gpu | In generazione conta la BANDA, non i core. Dove la CPU basta davvero. |
 | 22 | kv_cache | Da quadratico a lineare; e perche' i contesti lunghi mangiano memoria. |
+| 28 | distillazione | La quarta via alla compressione: un modello piccolo impara a IMITARE uno grande. La dark knowledge e la temperatura (lezione 06). |
 
 ### Modulo 5 — La frontiera
 | # | Lezione | Cosa impari |
 |---|---|---|
 | 23 | stato_arte (lettura) | La mappa della ricerca reale: ogni idea del corso col suo nome vero. |
 | 24 | quant_aware_editing | Progetto finale: un prototipo su un problema APERTO, con scoperte e limiti onesti. |
+| 29 | steering | Pilotare il comportamento dalle ATTIVAZIONI: una direzione sommata a ctx. Reversibile, dosabile; il confronto con l'editing (lezione 07). Rischio alto, esito verificato. |
 
 ### Modulo 6 — Il ponte verso la realtà (richiede PyTorch)
 | # | Lezione | Cosa impari |

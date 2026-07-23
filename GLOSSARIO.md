@@ -46,6 +46,13 @@ che e' quello che troverai ovunque nella letteratura.
 - **RAG** (*Retrieval-Augmented Generation*): recuperare conoscenza da un archivio esterno al momento della risposta (radice: lezione 09).
 - **kNN**: ricerca dei vicini piu' prossimi; qui usata per recuperare fatti dalla memoria esterna.
 - **Chiave/valore associativo**: il modo di vedere le matrici come memorie che mappano rappresentazioni su output.
+- **Embedding di frase/documento** (*sentence embedding*): un testo intero ridotto a UN vettore; base di ricerca semantica e RAG (lezione 27).
+- **Pooling**: come si passa da N vettori-token a UN vettore-frase (media dei token, media delle rappresentazioni, ultima posizione).
+- **Similarita' coseno** (*cosine similarity*): la vicinanza come angolo (direzione) tra due vettori, indipendente dalla lunghezza.
+- **Anisotropia** (*anisotropy*): il difetto per cui gli embedding grezzi di un LM puntano quasi tutti nella stessa direzione, e discriminano poco (lezione 27).
+- **Centering**: togliere il vettore medio agli embedding; il rimedio piu' economico all'anisotropia.
+- **Training contrastivo** (*contrastive learning*): avvicinare le coppie simili e allontanare le diverse; il principio di SimCSE / sentence-transformers.
+- **InfoNCE**: la loss contrastiva (un softmax sulle similarita'); struttura identica alla cross-entropy, applicata alle similarita' invece che ai logits.
 
 ## Da modello ad assistente (modulo 3)
 - **Pre-training**: l'addestramento massivo su testo generico; da' la CONOSCENZA.
@@ -78,9 +85,15 @@ che e' quello che troverai ovunque nella letteratura.
 - **Memory-bound / compute-bound**: limitato dai dati vs limitato dal calcolo.
 - **KV-cache**: la memoria di K e V gia' calcolati; rende la generazione lineare invece che quadratica (lezione 22).
 - **Scaling laws**: le leggi che legano qualita', parametri, dati e calcolo (Chinchilla: ~20 token per parametro).
+- **Distillazione** (*knowledge distillation*): addestrare un modello piccolo (studente) a imitare la distribuzione di uno grande (maestro) (lezione 28).
+- **Soft target**: la distribuzione (morbida) del maestro usata come bersaglio, al posto dell'etichetta secca (one-hot).
+- **Dark knowledge**: l'informazione contenuta nella coda della distribuzione del maestro (quali risposte sbagliate erano plausibili), assente nel one-hot.
+- **Teacher assistant**: la distillazione a tappe (maestro grande -> intermedio -> piccolo) quando il gap e' troppo ampio per un salto diretto.
 
 ## Frontiera (modulo 5)
 - **Baseline**: il metodo di confronto contro cui si misura una proposta.
 - **Benchmark**: dataset + metriche standard per confrontare metodi (es. CounterFact per l'editing).
 - **Ablation**: togliere un pezzo del metodo per misurarne il contributo.
 - **Stato dell'arte** (*state of the art, SOTA*): il miglior risultato pubblicato su un problema.
+- **Steering / activation steering**: pilotare il comportamento sommando una direzione alle ATTIVAZIONI durante l'inferenza, senza toccare i pesi (lezione 29).
+- **Steering vector**: la direzione stessa, ottenuta di solito come differenza di medie tra due insiemi di attivazioni che differiscono per la proprieta' voluta.
