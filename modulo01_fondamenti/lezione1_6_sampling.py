@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 06 — GENERARE TESTO: sampling, temperatura, top-k/top-p, perplexity
+ LEZIONE 1.6 — GENERARE TESTO: sampling, temperatura, top-k/top-p, perplexity
 ==============================================================================
 
 IL BUCO CHE COLMIAMO

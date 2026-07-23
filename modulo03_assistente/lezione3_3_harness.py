@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 16 — L'HARNESS: stesso modello, risultati completamente diversi
+ LEZIONE 3.3 — L'HARNESS: stesso modello, risultati completamente diversi
 ==============================================================================
 
 LA DOMANDA DA CUI NASCE QUESTA LEZIONE

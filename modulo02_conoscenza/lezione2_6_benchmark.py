@@ -1,11 +1,11 @@
 """
 ==============================================================================
- LEZIONE 12 — IL BENCHMARK DI STRESS: chi vince DAVVERO?
+ LEZIONE 2.6 — IL BENCHMARK DI STRESS: chi vince DAVVERO?
 ==============================================================================
 
 LO SCOPO
 --------
-In lezione 10, col corpus povero, tutti i metodi facevano 100%/100%: impossibile
+In lezione 2.4, col corpus povero, tutti i metodi facevano 100%/100%: impossibile
 distinguerli. Qui usiamo 'corpus_ricco.py' e tre prove dure che separano i
 metodi. Per ognuna misuriamo DUE numeri:
    NUOVO   = quanto bene e' stata appresa/corretta la conoscenza nuova
@@ -45,8 +45,8 @@ import numpy as np
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 from comune import Vocabolario, costruisci_esempi, softmax
 from modello import ModelloAttention
-from lezione08_lora import AdapterLoRA
-from lezione09_memoria_esterna import MemoriaEsterna
+from lezione2_2_lora import AdapterLoRA
+from lezione2_3_memoria_esterna import MemoriaEsterna
 import corpus_ricco as cr
 
 
@@ -270,7 +270,7 @@ if __name__ == "__main__":
     print("                      la memoria affianca (dipende dalla soglia).")
     print(" - generalizzazione-> i pesi possono generalizzare; la memoria")
     print("                      tende a memorizzare la forma esatta.")
-    print(" Il 100%/100% di lezione 10 era un artefatto del corpus troppo semplice.")
+    print(" Il 100%/100% di lezione 2.4 era un artefatto del corpus troppo semplice.")
 
 
 # ==============================================================================

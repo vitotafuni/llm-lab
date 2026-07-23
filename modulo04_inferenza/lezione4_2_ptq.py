@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 18 — CONVERTIRE I PESI A BASSA PRECISIONE SENZA RIFARE IL TRAINING (PTQ)
+ LEZIONE 4.2 — CONVERTIRE I PESI A BASSA PRECISIONE SENZA RIFARE IL TRAINING (PTQ)
 ==============================================================================
 
 LA DOMANDA (la tua)
@@ -182,7 +182,7 @@ if __name__ == "__main__":
     print(" - la compensata (principio GPTQ) tiene l'err.uscita piu' basso")
     print("   propagando l'errore lungo le direzioni degli input di calibrazione.")
     print(" - a 2 bit NESSUN metodo e' 'senza perdite' (le predizioni cambiano):")
-    print("   per restare forti a 2 bit serve allenare alla limitazione -> QAT (lezione 19).")
+    print("   per restare forti a 2 bit serve allenare alla limitazione -> QAT (lezione 4.3).")
 
 
 # ==============================================================================

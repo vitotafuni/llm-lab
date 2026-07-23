@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 05 — TOKENIZZAZIONE A SOTTOPAROLE (BPE da zero)
+ LEZIONE 1.5 — TOKENIZZAZIONE A SOTTOPAROLE (BPE da zero)
 ==============================================================================
 
 LA SEMPLIFICAZIONE CHE FINALMENTE TOGLIAMO
@@ -25,7 +25,7 @@ Le fusioni frequenti diventano token ("re", "gin", "ipe"...); le parole
 comuni finiscono per essere un token unico; quelle rare o MAI VISTE si
 spezzano in pezzi noti. Il vocabolario e' CHIUSO ma copre l'INFINITO.
 
-E' il motivo per cui (lezione 13) spesso NON serve aggiungere token nuovi
+E' il motivo per cui (lezione 2.7) spesso NON serve aggiungere token nuovi
 a un modello: "sovrani" mai visto diventa ["sovran","i"] o simili, pezzi
 gia' noti. E spiega anche stranezze reali dei LLM: perche' contano male le
 lettere nelle parole (vedono token, non caratteri!), perche' i numeri
@@ -126,7 +126,7 @@ if __name__ == "__main__":
 #    token UNICO? Cosa succede al numero medio di token per parola?
 # 2. (medio) Aggiungi al corpus 10 frasi con parole lunghe e composte
 #    (es. 'guardaboschi'): il BPE impara pezzi 'morfologici' sensati?
-# 3. (sfida) Collega BPE alla lezione 01: sostituisci la tokenizzazione a
+# 3. (sfida) Collega BPE alla lezione 1.1: sostituisci la tokenizzazione a
 #    parole con quella BPE nel modello base e riaddestra. Il vocabolario si
 #    riduce? La loss cambia? (Attenzione: servono piu' passi, le sequenze
 #    si allungano.)

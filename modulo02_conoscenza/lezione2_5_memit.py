@@ -1,11 +1,11 @@
 """
 ==============================================================================
- LEZIONE 11 — MEMIT: EDITING CHE PROTEGGE I FATTI VECCHI
+ LEZIONE 2.5 — MEMIT: EDITING CHE PROTEGGE I FATTI VECCHI
 ==============================================================================
 
-DA DOVE VENIAMO (il problema di lezione 07)
+DA DOVE VENIAMO (il problema di lezione 2.1)
 -----------------------------------
-In lezione 07 forzavamo "re -> schiavo" spingendo l'output lungo la direzione della
+In lezione 2.1 forzavamo "re -> schiavo" spingendo l'output lungo la direzione della
 chiave k del contesto. Funzionava, ma COLAVA: i fatti con rappresentazioni
 simili (coseno alto con k) cambiavano anche loro. Avevamo misurato il danno
 ma non risolto la causa.
@@ -38,14 +38,14 @@ dove C = K0 K0ᵀ + λI  (la covarianza dei fatti da proteggere, λ regolarizza)
 INTUIZIONE: (C + K1K1ᵀ)^(-1) "ruota" l'aggiornamento LONTANO dalle direzioni
 occupate dai fatti vecchi. Dove un fatto vecchio vive (autovalore grande di C),
 l'inverso e' piccolo -> li' si cambia poco. E' il "rispetto" esplicito dei
-vecchi che in lezione 07 mancava.
+vecchi che in lezione 2.1 mancava.
 
 COSA MISURIAMO
 --------------
-Stesso edit di lezione 07 (un fatto), ma stavolta passiamo a MEMIT le chiavi dei fatti
+Stesso edit di lezione 2.1 (un fatto), ma stavolta passiamo a MEMIT le chiavi dei fatti
 che vogliamo proteggere. Confrontiamo:
-   - lezione 07 (rango 1, nessuna protezione): collaterale alto
-   - lezione 11 MEMIT (con protezione):       collaterale ridotto
+   - lezione 2.1 (rango 1, nessuna protezione): collaterale alto
+   - lezione 2.5 MEMIT (con protezione):       collaterale ridotto
 Numeri alla mano, sugli stessi fatti.
 ==============================================================================
 """
@@ -56,7 +56,7 @@ from modello import ModelloAttention
 
 
 def edit_v4_rango1(W, k, id_su, id_giu, forza=8.0):
-    """L'editing di lezione 07: rango 1, nessuna protezione dei vecchi."""
+    """L'editing di lezione 2.1: rango 1, nessuna protezione dei vecchi."""
     logits = W.T @ k
     target = logits.copy()
     target[id_su]  = logits.max() + forza
@@ -122,9 +122,9 @@ if __name__ == "__main__":
     # chiave del fatto da editare: "dopo il"
     k_edit = m.rappresentazione(["il"])
 
-    # contesti i cui fatti vogliamo PRESERVARE (quelli che in lezione 07 colavano)
+    # contesti i cui fatti vogliamo PRESERVARE (quelli che in lezione 2.1 colavano)
     contesti_da_proteggere = [
-        ["il", "principe", "diventera"],   # -> re (colava in lezione 07!)
+        ["il", "principe", "diventera"],   # -> re (colava in lezione 2.1!)
         ["la"],                            # -> regina/principessa
         ["l", "uomo", "lavora", "nel"],    # -> campo
         ["il", "re", "governa", "il"],     # -> regno
@@ -135,10 +135,10 @@ if __name__ == "__main__":
     for c in [["il"]] + contesti_da_proteggere:
         print(f"  dopo {' '.join(c):26s}: {m.predici(c, 1)}")
 
-    # ===================== lezione 07: rango 1, nessuna protezione =====================
+    # ===================== lezione 2.1: rango 1, nessuna protezione =====================
     W_v4 = edit_v4_rango1(m.W.copy(), k_edit, id_schiavo, id_re, forza=8.0)
 
-    # ===================== lezione 11: MEMIT con protezione ==========================
+    # ===================== lezione 2.5: MEMIT con protezione ==========================
     # target per il fatto nuovo: vogliamo 'schiavo' in cima per la chiave k_edit
     logits_ora = m.W.T @ k_edit
     v_target = logits_ora.copy()
@@ -159,17 +159,17 @@ if __name__ == "__main__":
         return ok, len(contesti_da_proteggere)
 
     print("\n--- DOPO L'EDIT: il fatto nuovo e' stato imposto? ---")
-    print(f"  lezione 07    dopo 'il': {predici_da_W(m, W_v4, ['il'], 1)}")
+    print(f"  lezione 2.1    dopo 'il': {predici_da_W(m, W_v4, ['il'], 1)}")
     print(f"  MEMIT dopo 'il': {predici_da_W(m, W_memit, ['il'], 1)}")
 
     print("\n--- COLLATERALE: fatti da proteggere ancora corretti? ---")
     ok4, tot = collaterale(W_v4)
     okm, _   = collaterale(W_memit)
-    print(f"  lezione 07 (rango 1, nessuna protezione): {ok4}/{tot} preservati")
+    print(f"  lezione 2.1 (rango 1, nessuna protezione): {ok4}/{tot} preservati")
     print(f"  MEMIT (con protezione):           {okm}/{tot} preservati")
 
     print("\n--- DETTAGLIO sui fatti protetti ---")
-    print(f"  {'contesto':28s} | {'lezione 07':>12s} | {'MEMIT':>12s}")
+    print(f"  {'contesto':28s} | {'lezione 2.1':>12s} | {'MEMIT':>12s}")
     for c in contesti_da_proteggere:
         p4 = predici_da_W(m, W_v4, c, 1)[0][0]
         pm = predici_da_W(m, W_memit, c, 1)[0][0]
@@ -179,7 +179,7 @@ if __name__ == "__main__":
         print(f"  {' '.join(c):28s} | {nota4:>12s} | {notam:>12s}")
 
     print("\n  '(!)' = fatto vecchio ROTTO dall'edit. MEMIT, proteggendo")
-    print("  esplicitamente le chiavi K0, ne rompe meno di lezione 07.")
+    print("  esplicitamente le chiavi K0, ne rompe meno di lezione 2.1.")
 
 
 # ==============================================================================

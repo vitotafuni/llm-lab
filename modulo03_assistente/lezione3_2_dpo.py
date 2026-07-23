@@ -1,11 +1,11 @@
 """
 ==============================================================================
- LEZIONE 15 — IMPARARE DALLE PREFERENZE (RLHF e DPO)
+ LEZIONE 3.2 — IMPARARE DALLE PREFERENZE (RLHF e DPO)
 ==============================================================================
 
 IL PROBLEMA CHE L'SFT NON RISOLVE
 ---------------------------------
-L'SFT (lezione 14) insegna il FORMATO: rispondi alla domanda. Ma tra due
+L'SFT (lezione 3.1) insegna il FORMATO: rispondi alla domanda. Ma tra due
 risposte entrambe "corrette", quale e' MIGLIORE? Piu' utile, piu' chiara,
 piu' sicura, del tono giusto? Non esiste un dataset di "risposte perfette":
 la qualita' e' piu' facile da GIUDICARE che da SCRIVERE. Da qui l'idea:
@@ -42,7 +42,7 @@ il vecchio (modulo 2!). beta regola quanto e' rigida l'ancora.
 
 COSA FA QUESTO FILE
 -------------------
-1) Parte dal modello SFT della lezione 14 (sa gia' rispondere).
+1) Parte dal modello SFT della lezione 3.1 (sa gia' rispondere).
 2) Definisce PREFERENZE di stile: tra due risposte valide, preferiamo
    quella "regale" (es. dopo "il re e un uomo" preferiamo "regale" a
    "giovane").

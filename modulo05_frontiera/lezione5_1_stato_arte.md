@@ -9,13 +9,13 @@ Ogni mattone del nostro progetto ha gia' un nome e una letteratura:
 
 | Nostro file | Nome reale | Stato |
 |---|---|---|
-| lezione 07 editing rango-1 | ROME (Meng 2022) | consolidato |
-| lezione 11 MEMIT con protezione | MEMIT (Meng 2022), AlphaEdit (null-space) | consolidato |
-| lezione 18 compensazione errore | GPTQ (Frantar 2022) | consolidato |
-| lezione 18 per-canale, lezione 20 livelli | quantizzazione non-uniforme, NF4 (QLoRA) | consolidato |
-| lezione 20 vettoriale a coppie | QuIP#, AQLM, GLVQ (2024-2025) | **frontiera attuale** |
-| lezione 19 QAT | QAT + STE | consolidato |
-| lezione 08 LoRA | LoRA, QLoRA (Dettmers 2023) | consolidato |
+| lezione 2.1 editing rango-1 | ROME (Meng 2022) | consolidato |
+| lezione 2.5 MEMIT con protezione | MEMIT (Meng 2022), AlphaEdit (null-space) | consolidato |
+| lezione 4.2 compensazione errore | GPTQ (Frantar 2022) | consolidato |
+| lezione 4.2 per-canale, lezione 4.4 livelli | quantizzazione non-uniforme, NF4 (QLoRA) | consolidato |
+| lezione 4.4 vettoriale a coppie | QuIP#, AQLM, GLVQ (2024-2025) | **frontiera attuale** |
+| lezione 4.3 QAT | QAT + STE | consolidato |
+| lezione 2.2 LoRA | LoRA, QLoRA (Dettmers 2023) | consolidato |
 
 Conclusione dura ma utile: **nessuna delle idee "grandi" e' nuova.** La
 spezzata intelligente (livelli dove stanno i pesi) e' del 2022-23; la spezzata
@@ -52,7 +52,7 @@ dal "bacino di bassa perdita". Un edit ingenuo seguito da ri-quantizzazione
 rischia proprio questo. La domanda diventa: **come fare un edit che atterri su
 un punto della griglia ANCORA dentro il bacino?**
 
-## 4. La nostra ipotesi sperimentale (file lezione 24)
+## 4. La nostra ipotesi sperimentale (file lezione 5.2)
 
 "Quantization-aware editing": invece di
    (a) edit in fp16  ->  poi ri-quantizza   [rischia di uscire dal bacino]
@@ -66,7 +66,7 @@ deve vivere sulla griglia. Concettualmente: unire il vincolo di preservazione
 di MEMIT/AlphaEdit con la proiezione-su-griglia di QAT/STE, in forma di
 editing (pochi fatti, niente training completo).
 
-Lo testiamo in piccolo nel file lezione 24. NON e' una pubblicazione: e' un
+Lo testiamo in piccolo nel file lezione 5.2. NON e' una pubblicazione: e' un
 prototipo che misura se l'idea ha gambe, sul nostro modellino. Se le ha,
 diventa la base per provarla su un modello vero.
 

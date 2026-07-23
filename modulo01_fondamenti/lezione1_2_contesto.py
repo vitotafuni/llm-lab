@@ -1,9 +1,9 @@
 """
 ==============================================================================
- LEZIONE 02 — IL CONTESTO (finestra di piu' token)
+ LEZIONE 1.2 — IL CONTESTO (finestra di piu' token)
 ==============================================================================
 
-PROBLEMA DI lezione 01: il bigram guarda UN solo token. Ma "governa" puo' seguire sia
+PROBLEMA DI lezione 1.1: il bigram guarda UN solo token. Ma "governa" puo' seguire sia
 "re" sia "regina". La lingua ha bisogno di memoria.
 
 IDEA: per predire il successivo guardiamo gli ultimi C token. Per trasformare
@@ -12,10 +12,10 @@ C embedding in UNA rappresentazione, qui facciamo la MEDIA:
 
 Il dato di addestramento diventa (C token -> 1 token), con finestra mobile.
 
-LIMITE (che motiva lezione 03): la media tratta tutte le parole uguali. Ma il soggetto
-conta piu' dell'articolo. In lezione 03 l'ATTENTION imparera' DA SOLA quanto pesarle.
+LIMITE (che motiva lezione 1.3): la media tratta tutte le parole uguali. Ma il soggetto
+conta piu' dell'articolo. In lezione 1.3 l'ATTENTION imparera' DA SOLA quanto pesarle.
 
-DA OSSERVARE: la loss scende piu' in basso di lezione 01; la generazione e' piu' coerente.
+DA OSSERVARE: la loss scende piu' in basso di lezione 1.1; la generazione e' piu' coerente.
 ==============================================================================
 """
 import numpy as np
@@ -72,12 +72,12 @@ if __name__ == "__main__":
 # Prova a risolverli modificando questo file (o una copia). Le soluzioni non
 # sono fornite: l'obiettivo e' sperimentare e osservare i numeri.
 #
-# 1. (base) Porta C da 3 a 1: la loss torna quella del bigram (lezione 1)?
+# 1. (base) Porta C da 3 a 1: la loss torna quella del bigram (lezione 1.1)?
 #    Spiega perche' C=1 con media equivale (quasi) al bigram.
 # 2. (medio) Aggiungi una frase ambigua che SOLO un contesto lungo puo'
 #    risolvere e trova il C minimo che la risolve.
 # 3. (sfida) Sostituisci la media con una media PESATA a pesi fissi
 #    (es. piu' peso alle parole recenti). Migliora? E' un primo passo
-#    verso l'attention della lezione 3.
+#    verso l'attention della lezione 1.3.
 #
 # ==============================================================================

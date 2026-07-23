@@ -17,7 +17,7 @@ vero (`pip install torch`, vedi `requirements-ponte.txt`).
 
 ```bash
 pip install numpy
-python3 modulo01_fondamenti/lezione01_modello_base.py
+python3 modulo01_fondamenti/lezione1_1_modello_base.py
 ```
 
 **Zero fede richiesta.** Ogni affermazione del corso è verificata da un
@@ -52,12 +52,12 @@ l'artefatto. Lo stile è laboratorio, non officina.
 
 | Modulo | Lezioni | Domanda a cui risponde |
 |---|---|---|
-| **1 — Fondamenti** | 01–06 | Come fa un modello a "sapere"? (token, embedding, attention, Transformer, BPE, sampling) |
-| **2 — Conoscenza** | 07–13, 27 | Come si aggiunge conoscenza senza distruggere la vecchia? (editing, LoRA, RAG, forgetting, MEMIT, embeddings) |
-| **3 — Assistente** | 14–16 | Perché ChatGPT risponde invece di completare? E perché lo stesso modello rende diverso in prodotti diversi? (SFT, DPO, harness) |
-| **4 — Inferenza** | 17–22, 28 | Come gira tutto questo su hardware vero? (memoria, quantizzazione, QAT, banda, KV-cache, distillazione) |
-| **5 — Frontiera** | 23–24, 29 | Dove finisce il noto e comincia la ricerca? (stato dell'arte, quant-aware editing, steering) |
-| **6 — Il ponte** | 25–26 | Come si passa dal laboratorio a un LLM vero, tuo, senza vincoli? (PyTorch, scaling, il trainer completo) |
+| **1 — Fondamenti** | 1.1–1.6 | Come fa un modello a "sapere"? (token, embedding, attention, Transformer, BPE, sampling) |
+| **2 — Conoscenza** | 2.1–2.8 | Come si aggiunge conoscenza senza distruggere la vecchia? (editing, LoRA, RAG, forgetting, MEMIT, embeddings) |
+| **3 — Assistente** | 3.1–3.3 | Perché ChatGPT risponde invece di completare? E perché lo stesso modello rende diverso in prodotti diversi? (SFT, DPO, harness) |
+| **4 — Inferenza** | 4.1–4.7 | Come gira tutto questo su hardware vero? (memoria, quantizzazione, QAT, banda, KV-cache, distillazione) |
+| **5 — Frontiera** | 5.1–5.3 | Dove finisce il noto e comincia la ricerca? (stato dell'arte, quant-aware editing, steering) |
+| **6 — Il ponte** | 6.1–6.2 | Come si passa dal laboratorio a un LLM vero, tuo, senza vincoli? (PyTorch, scaling, il trainer completo) |
 
 Il programma dettagliato è in [SYLLABUS.md](SYLLABUS.md). I termini in
 [GLOSSARIO.md](GLOSSARIO.md). Ogni lezione ha esercizi (base/medio/sfida);
@@ -74,16 +74,16 @@ dopo averci provato.
 I modelli sono microscopici (centinaia di parametri) *di proposito*: i
 meccanismi sono quelli veri, le misure no. Un risultato sul modellino è
 un'ipotesi, non una dimostrazione — e il corso lo segnala ogni volta che
-conta. La lezione 24 mostra come si passa da "funziona sul giocattolo" a
+conta. La lezione 5.2 mostra come si passa da "funziona sul giocattolo" a
 "piano sperimentale serio".
 
 ## La pedagogia del fallimento
 
 Questo laboratorio documenta anche i suoi errori, perché sono il materiale
 didattico più raro: il bug del backward trovato col gradient check
-(lezione 04), il gradiente DPO col segno sbagliato, il crollo 0/6 della
+(lezione 1.4), il gradiente DPO col segno sbagliato, il crollo 0/6 della
 quantizzazione a 2 bit poi risolto con la ri-calibrazione selettiva
-(lezione 24). Mostrare solo il codice che funziona è mostrare metà del
+(lezione 5.2). Mostrare solo il codice che funziona è mostrare metà del
 mestiere.
 
 ## Contribuire
@@ -100,7 +100,7 @@ con LLM: le lezioni sono state progettate, scritte, eseguite
 e corrette iterativamente in quella collaborazione, e poi verificate con
 regressione automatica. Possono contenere errori: segnalarli con una issue
 è il modo migliore per migliorare il laboratorio. I riferimenti alla
-letteratura (lezione 23) riportano lo stato della ricerca al momento della
+letteratura (lezione 5.1) riportano lo stato della ricerca al momento della
 scrittura e vanno verificati sulle fonti primarie.
 
 ## Topic GitHub suggeriti

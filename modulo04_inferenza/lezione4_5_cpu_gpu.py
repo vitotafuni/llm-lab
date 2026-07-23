@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 21 — CPU (anche multi-core) vs GPU: quanto si avvicina davvero?
+ LEZIONE 4.5 — CPU (anche multi-core) vs GPU: quanto si avvicina davvero?
 ==============================================================================
 
 LA DOMANDA

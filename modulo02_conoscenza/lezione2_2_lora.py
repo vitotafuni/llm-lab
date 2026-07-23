@@ -1,11 +1,11 @@
 """
 ==============================================================================
- LEZIONE 08 — LoRA / ADAPTER (aggiungere parametri invece di modificarli)
+ LEZIONE 2.2 — LoRA / ADAPTER (aggiungere parametri invece di modificarli)
 ==============================================================================
 
 L'IDEA
 ------
-In lezione 07 modificavamo W e rischiavamo di rovinare fatti vicini. Strategia opposta:
+In lezione 2.1 modificavamo W e rischiavamo di rovinare fatti vicini. Strategia opposta:
 NON tocchiamo i pesi originali (li "congeliamo") e aggiungiamo accanto una
 piccola correzione addestrabile. Solo la correzione impara i fatti nuovi.
 Gli originali restano identici -> i fatti vecchi non possono essere dimenticati

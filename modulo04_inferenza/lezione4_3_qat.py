@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 19 — ALLENARE IL MODELLO ALLA LIMITAZIONE (Quantization-Aware Training, QAT)
+ LEZIONE 4.3 — ALLENARE IL MODELLO ALLA LIMITAZIONE (Quantization-Aware Training, QAT)
 ==============================================================================
 
 LA TUA INTUIZIONE (ed e' giusta)
@@ -10,11 +10,11 @@ stupido un modello forte), allenarlo FIN DALL'INIZIO a ragionare con la
 limitazione, cosi' resta forte." Questa tecnica esiste e si chiama
 QUANTIZATION-AWARE TRAINING (QAT).
 
-LA DIFFERENZA CON lezione 18 (PTQ)
+LA DIFFERENZA CON lezione 4.2 (PTQ)
 --------------------------
-- PTQ (lezione 18): addestri normale, poi quantizzi. Veloce, ma a 2 bit perdi tanto
+- PTQ (lezione 4.2): addestri normale, poi quantizzi. Veloce, ma a 2 bit perdi tanto
   perche' i pesi non erano "preparati" a vivere su 4 livelli.
-- QAT (lezione 19): durante il training, simuli la quantizzazione nel forward, cosi'
+- QAT (lezione 4.3): durante il training, simuli la quantizzazione nel forward, cosi'
   i pesi si DISPONGONO gia' bene sulla griglia grossolana. Il modello impara
   a essere bravo NONOSTANTE i pochi livelli. Resta forte perche' non viene
   degradato dopo: nasce robusto.
@@ -137,7 +137,7 @@ if __name__ == "__main__":
     print("   -- abituare il modello alla limitazione per restare forte -- e'")
     print("   esattamente cio' che fa il QAT nei modelli veri.")
     print("\nNB importante: QAT richiede di (ri)addestrare, quindi servono dati.")
-    print(" Se i dati originali non ci sono, si ripiega su PTQ (lezione 18) o su QAT")
+    print(" Se i dati originali non ci sono, si ripiega su PTQ (lezione 4.2) o su QAT")
     print(" con un dataset surrogato. Non esiste pasto gratis a 2 bit.")
 
 

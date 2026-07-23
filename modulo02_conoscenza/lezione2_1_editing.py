@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 07 — MODIFICA CHIRURGICA DEI PESI (model editing)
+ LEZIONE 2.1 — MODIFICA CHIRURGICA DEI PESI (model editing)
 ==============================================================================
 
 OBIETTIVO
@@ -35,7 +35,7 @@ Interpretazione: e' un aggiornamento di RANGO 1. Spinge l'output verso il
 target t SOLO lungo la direzione k. Una chiave k' quasi ortogonale a k
 (k'ᵀk ≈ 0) e' quasi non toccata -> ecco perche' gli altri fatti sopravvivono.
 
-In lezione 07 non riscriviamo TUTTO t: cambiamo solo le due componenti che ci
+In lezione 2.1 non riscriviamo TUTTO t: cambiamo solo le due componenti che ci
 interessano (alza "schiavo", abbassa "re"), lasciando il resto invariato.
 Questa e' l'essenza di metodi reali come ROME/MEMIT, che agiscono sulle
 matrici feed-forward dei Transformer trattate come memorie associative.

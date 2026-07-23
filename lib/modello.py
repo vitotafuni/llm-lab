@@ -5,12 +5,12 @@
 
 Perche' una classe
 -------------------
-Da lezione 07 in poi vogliamo PARTIRE da un modello gia' addestrato e poi
+Da lezione 2.1 in poi vogliamo PARTIRE da un modello gia' addestrato e poi
 modificarlo (editing, LoRA, memoria esterna). Conviene quindi avere il
 modello impacchettato in un oggetto con: forward, train, predici, e l'accesso
 ai pesi interni.
 
-Architettura (la stessa di lezione 03)
+Architettura (la stessa di lezione 1.3)
 ------------------------------
 embedding del contesto -> attention a una testa -> proiezione finale W -> softmax.
   q = ultima parola @ Wq      (cosa cerco)
@@ -24,7 +24,7 @@ I pesi importanti per l'editing
 -------------------------------
 W (D x V) e' la "memoria associativa" finale: trasforma la rappresentazione
 di contesto in punteggi sui token. E' qui che faremo la modifica chirurgica
-in lezione 07: cambiando una colonna/uno spazio di W cambiamo cosa il modello produce
+in lezione 2.1: cambiando una colonna/uno spazio di W cambiamo cosa il modello produce
 per una certa rappresentazione, senza ritoccare tutto il resto.
 ==============================================================================
 """

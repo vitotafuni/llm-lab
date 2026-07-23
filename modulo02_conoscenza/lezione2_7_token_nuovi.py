@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 13 — AGGIUNGERE TOKEN NUOVI A UN MODELLO GIA' ADDESTRATO
+ LEZIONE 2.7 — AGGIUNGERE TOKEN NUOVI A UN MODELLO GIA' ADDESTRATO
 ==============================================================================
 
 IL PROBLEMA REALE

@@ -1,12 +1,12 @@
 """
 ==============================================================================
- LEZIONE 28 — DISTILLAZIONE: un modello che insegna a un altro
+ LEZIONE 4.7 — DISTILLAZIONE: un modello che insegna a un altro
 ==============================================================================
 
 LA QUARTA VIA ALLA COMPRESSIONE
 -------------------------------
-Il modulo 4 ha comrpesso i pesi in tre modi: PTQ (lezione 18), QAT (lezione
-19), quantizzazione vettoriale (lezione 20). La distillazione e' diversa: NON
+Il modulo 4 ha comrpesso i pesi in tre modi: PTQ (lezione 4.2), QAT (lezione
+19), quantizzazione vettoriale (lezione 4.4). La distillazione e' diversa: NON
 tocca i pesi di un modello grande, ne addestra uno PICCOLO a IMITARLO. Il
 prodotto finale non e' il grande compresso, e' un modello nuovo e piu' leggero
 che ha "studiato" sul grande.
@@ -25,11 +25,11 @@ La distribuzione del maestro ne porta molta di piu':
    nell'etichetta. Lo studente impara di piu' per esempio, e quindi puo'
    essere piu' piccolo a parita' di qualita'.
 
-L'AGGANCIO ALLA LEZIONE 06 (temperatura)
+L'AGGANCIO ALLA LEZIONE 1.6 (temperatura)
 ----------------------------------------
 La coda della distribuzione (castello 0.2, trono 0.05) e' la parte piu'
 istruttiva, ma anche la piu' schiacciata. La temperatura T>1 — la stessa della
-lezione 06, li' usata per generare — qui serve ad AMMORBIDIRE il maestro e
+lezione 1.6, li' usata per generare — qui serve ad AMMORBIDIRE il maestro e
 rendere visibile la coda:  soft = softmax(logits_maestro / T).
 
 LA LOSS DI DISTILLAZIONE
@@ -62,7 +62,7 @@ from modello import ModelloAttention
 # --- logit e distribuzioni del modello -------------------------------------
 def logits_modello(m, X):
     """I punteggi grezzi ctx @ W (prima del softmax): servono per applicarci
-    la temperatura, come in lezione 06."""
+    la temperatura, come in lezione 1.6."""
     ctx, _ = m.contesto(X)
     return ctx @ m.W
 
@@ -74,7 +74,7 @@ def soft_target(m_maestro, X, T):
 
 # --- training su un bersaglio qualsiasi (hard o soft) ----------------------
 def train_su_target(m, X, target, passi=4000, lr=0.5):
-    """Stesso backward di ModelloAttention.train (lezione 04), ma il bersaglio
+    """Stesso backward di ModelloAttention.train (lezione 1.4), ma il bersaglio
     e' una distribuzione (N,V) invece del one-hot. Cosi' l'UNICA differenza tra
     'studente da solo' e 'studente distillato' e' il target: l'ottimizzatore,
     i passi e il learning rate sono identici -> il confronto e' pulito."""
@@ -232,7 +232,7 @@ if __name__ == "__main__":
 #    Lo studente peggiora? Trova la T migliore e spiega il trade-off tra
 #    'scoprire la coda' e 'annegare il segnale'.
 # 2. (medio) Distilla da un maestro QUANTIZZATO a 4 bit (riusa quantizza() della
-#    lezione 18 sui pesi del maestro): la conoscenza sopravvive al doppio
+#    lezione 4.2 sui pesi del maestro): la conoscenza sopravvive al doppio
 #    passaggio compressione + distillazione?
 # 3. (sfida) Distillazione sequenziale (D=32 -> D=16 -> D=8) contro diretta
 #    (D=32 -> D=8): il passaggio intermedio aiuta? E' il 'teacher assistant'

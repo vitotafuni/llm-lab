@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 09 — MEMORIA ESTERNA (kNN / la radice del RAG)
+ LEZIONE 2.3 — MEMORIA ESTERNA (kNN / la radice del RAG)
 ==============================================================================
 
 L'IDEA
@@ -29,11 +29,11 @@ livello di RAPPRESENTAZIONI, che e' la versione piu' "interna" della stessa
 idea (vicina ai modelli kNN-LM). In entrambi i casi la conoscenza vive FUORI
 dai pesi, in un archivio che possiamo aggiornare quando vogliamo.
 
-DIFFERENZA CHIAVE vs lezione 07/lezione 08
+DIFFERENZA CHIAVE vs lezione 2.1/lezione 2.2
 --------------------------
-- lezione 07 (editing): modifica i pesi. Rischio collaterale.
-- lezione 08 (LoRA): aggiunge pesi addestrabili. Serve (un po' di) addestramento.
-- lezione 09 (memoria): NESSUN peso cambia, NESSUN addestramento. Solo memorizza e
+- lezione 2.1 (editing): modifica i pesi. Rischio collaterale.
+- lezione 2.2 (LoRA): aggiunge pesi addestrabili. Serve (un po' di) addestramento.
+- lezione 2.3 (memoria): NESSUN peso cambia, NESSUN addestramento. Solo memorizza e
   recupera. In compenso devi pagare una ricerca a ogni predizione e la
   qualita' dipende da quanto sono buone le rappresentazioni del modello base.
 
@@ -132,6 +132,6 @@ if __name__ == "__main__":
 #    (recuperi il fatto sbagliato?).
 # 3. (sfida) Implementa la rimozione di un fatto dalla memoria e verifica che
 #    il comportamento torni quello del modello base. Confronta con quanto
-#    sarebbe difficile 'rimuovere' un fatto dai pesi (lezione 7).
+#    sarebbe difficile 'rimuovere' un fatto dai pesi (lezione 2.1).
 #
 # ==============================================================================

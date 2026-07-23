@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 14 — DA MODELLO DI LINGUAGGIO AD ASSISTENTE (SFT)
+ LEZIONE 3.1 — DA MODELLO DI LINGUAGGIO AD ASSISTENTE (SFT)
 ==============================================================================
 
 IL SALTO CONCETTUALE PIU' IMPORTANTE DEL CORSO
@@ -20,7 +20,7 @@ esempi di DIALOGO formattati con token speciali:
      <q> chi governa il regno <a> il re governa il regno
 
 Il modello impara che dopo "<a>" viene LA RISPOSTA alla domanda tra <q> e
-<a>. Nessuna nuova matematica: e' la lezione 01 con dati diversi. E' il
+<a>. Nessuna nuova matematica: e' la lezione 1.1 con dati diversi. E' il
 "chat template" dei modelli veri (i vari <|user|>, <|assistant|>): quando
 scrivi a ChatGPT, il tuo testo viene INCORNICIATO in questi token speciali
 prima di arrivare al modello.
@@ -36,7 +36,7 @@ DUE CONSEGUENZE PROFONDE
 ATTENZIONE AL FORGETTING (il modulo 2 torna utile!)
 ---------------------------------------------------
 L'SFT e' pur sempre training: fatto male, il modello impara a rispondere ma
-DIMENTICA la lingua (catastrophic forgetting, lezione 10). Il rimedio e' lo
+DIMENTICA la lingua (catastrophic forgetting, lezione 2.4). Il rimedio e' lo
 stesso: mescolare dati di dialogo e dati di pre-training (rehearsal).
 
 COSA FA QUESTO FILE

@@ -1,13 +1,13 @@
 """
 ==============================================================================
- LEZIONE 26 — IL TUO LLM, SENZA VINCOLI
+ LEZIONE 6.2 — IL TUO LLM, SENZA VINCOLI
 ==============================================================================
 
 IL PUNTO DI ARRIVO DEL LABORATORIO
 ----------------------------------
 Ventiquattro lezioni per capire i meccanismi, una per attraversare il ponte
-(lezione 25). Questa e' la ricetta completa: un GPT vero e proprio -- blocchi
-Transformer causali multi-testa, come la lezione 04 ma in PyTorch e scalabile
+(lezione 6.1). Questa e' la ricetta completa: un GPT vero e proprio -- blocchi
+Transformer causali multi-testa, come la lezione 1.4 ma in PyTorch e scalabile
 -- addestrabile su QUALUNQUE corpus di testo tu gli dia. Il tuo LLM.
 
 LE DUE MODALITA' DI QUESTO FILE
@@ -16,13 +16,13 @@ LE DUE MODALITA' DI QUESTO FILE
    laboratorio, a livello di carattere, in ~1 minuto su CPU. Serve a
    verificare che TUTTO l'ingranaggio funzioni (e' cio' che esegue la CI).
 
-     python3 lezione26_il_tuo_llm.py
+     python3 lezione6_2_il_tuo_llm.py
 
 2) MODALITA' VERA (sul tuo PC, meglio se con GPU): dagli un file di testo
    qualunque e un preset di taglia, e addestra il TUO modello:
 
-     python3 lezione26_il_tuo_llm.py --corpus racconti.txt --preset 10M
-     python3 lezione26_il_tuo_llm.py --genera checkpoints/modello.pt
+     python3 lezione6_2_il_tuo_llm.py --corpus racconti.txt --preset 10M
+     python3 lezione6_2_il_tuo_llm.py --genera checkpoints/modello.pt
 
 DA DOVE PRENDERE UN CORPUS (la parte facile, ricordi?)
 ------------------------------------------------------
@@ -31,7 +31,7 @@ DA DOVE PRENDERE UN CORPUS (la parte facile, ricordi?)
 - Wikipedia italiana (dump), OSCAR/CulturaX (italiano web).
 - Qualunque .txt: i Promessi Sposi, i tuoi appunti, il codice del laboratorio.
 
-QUANTO COSTA? (le formule della lezione 17 applicate a te stesso)
+QUANTO COSTA? (le formule della lezione 4.1 applicate a te stesso)
 -----------------------------------------------------------------
 All'avvio, questo script stampa il "piano di volo" del preset scelto:
 parametri, token Chinchilla-ottimali (~20 per parametro), FLOP (6*N*T) e i
@@ -41,7 +41,7 @@ I LIMITI ONESTI
 ---------------
 - Tokenizer a CARATTERE: semplice e universale, ma sequenze lunghe e niente
   struttura di sottoparole (l'esercizio 3 ti fa montare il BPE della
-  lezione 05: e' il naturale upgrade).
+  lezione 1.5: e' il naturale upgrade).
 - Un preset 10M su TinyStories non e' ChatGPT: e' un modello che scrive
   storielle. Per la scala vera (0.5B+) la ricetta industriale e' nanochat
   di Karpathy; questo file ti fa capire OGNI riga di quella ricetta.
@@ -67,7 +67,7 @@ PRESET = {  # nome: (D, strati, teste, contesto)
 }
 
 def piano_di_volo(n_param):
-    """Le formule della lezione 17: cosa costera' addestrare questo modello."""
+    """Le formule della lezione 4.1: cosa costera' addestrare questo modello."""
     T = 20 * n_param                    # Chinchilla: ~20 token per parametro
     C = 6 * n_param * T                 # FLOP totali di pre-training
     print(f"  parametri: {n_param/1e6:.1f}M | token ottimali: ~{T/1e9:.2f}B"
@@ -77,7 +77,7 @@ def piano_di_volo(n_param):
         print(f"    su {nome}: ~{C/flops/3600:.1f} ore")
 
 
-# ------------------------- il GPT (lezione 04, adulta) ----------------------
+# ------------------------- il GPT (lezione 1.4, adulta) ----------------------
 class Blocco(nn.Module):
     def __init__(self, D, teste, ctx):
         super().__init__()
@@ -91,7 +91,7 @@ class Blocco(nn.Module):
         L = x.shape[1]
         a, _ = self.attn(self.ln1(x), self.ln1(x), self.ln1(x),
                          attn_mask=self.maschera[:L, :L], need_weights=False)
-        x = x + a                        # residuo (lezione 04)
+        x = x + a                        # residuo (lezione 1.4)
         return x + self.mlp(self.ln2(x))
 
 class MiniGPT(nn.Module):
@@ -115,7 +115,7 @@ class MiniGPT(nn.Module):
     @torch.no_grad()
     def genera(self, idx, n, T=0.8):
         for _ in range(n):
-            logits = self(idx[:, -self.ctx:])[:, -1, :] / T   # lezione 06!
+            logits = self(idx[:, -self.ctx:])[:, -1, :] / T   # lezione 1.6!
             idx = torch.cat([idx, torch.multinomial(F.softmax(logits, -1), 1)], 1)
         return idx
 
@@ -152,7 +152,7 @@ def addestra(testo, preset, passi, device, out="checkpoints/modello.pt"):
                 "preset": preset}, out)
     print(f"\ncheckpoint salvato: {out}")
 
-    # assaggio di generazione (temperatura 0.8, lezione 06)
+    # assaggio di generazione (temperatura 0.8, lezione 1.6)
     seme = torch.tensor([[c2i[testo[0]]]], device=device)
     uscita = m.genera(seme, 250)
     print("\n--- GENERAZIONE (250 caratteri dal modello appena nato) ---")
@@ -189,18 +189,18 @@ if __name__ == "__main__":
         testo = ". ".join(FRASI * 60) + "."
         addestra(testo, "smoke", args.passi or 300, device)
         print("\nTutto l'ingranaggio funziona. Ora sul TUO PC:")
-        print("  python3 lezione26_il_tuo_llm.py --corpus tuo_testo.txt --preset 10M")
+        print("  python3 lezione6_2_il_tuo_llm.py --corpus tuo_testo.txt --preset 10M")
 
 
 # ==============================================================================
 # ESERCIZI
 # ==============================================================================
 # 1. (base) Smoke test con --passi 2000: la generazione diventa quasi-corpus?
-#    E' overfitting: su un corpus microscopico e' inevitabile (lezione 01).
+#    E' overfitting: su un corpus microscopico e' inevitabile (lezione 1.1).
 # 2. (medio) Scarica TinyStories (o un libro da Gutenberg/LiberLiber), lancia
 #    --preset 1M per ~10000 passi su GPU (o pazienza su CPU) e osserva la
 #    nascita di parole vere, poi di frasi. Annota A CHE PASSO emergono.
-# 3. (sfida) Sostituisci il tokenizer a carattere con il BPE della lezione 05
+# 3. (sfida) Sostituisci il tokenizer a carattere con il BPE della lezione 1.5
 #    (addestralo sul corpus, poi tokenizza). A parita' di passi la loss per
 #    CARATTERE migliora? Le sequenze si accorciano? E' l'upgrade che fanno
 #    tutti i modelli veri.

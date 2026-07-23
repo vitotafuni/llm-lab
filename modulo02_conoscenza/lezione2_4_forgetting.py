@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 10 — IL CONFRONTO: CATASTROPHIC FORGETTING vs I TRE RIMEDI
+ LEZIONE 2.4 — IL CONFRONTO: CATASTROPHIC FORGETTING vs I TRE RIMEDI
 ==============================================================================
 
 COSA FA QUESTO FILE
@@ -31,8 +31,8 @@ import numpy as np
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 from comune import FRASI, Vocabolario, costruisci_esempi, softmax
 from modello import ModelloAttention
-from lezione08_lora import AdapterLoRA, estendi_vocab_e_modello
-from lezione09_memoria_esterna import MemoriaEsterna
+from lezione2_2_lora import AdapterLoRA, estendi_vocab_e_modello
+from lezione2_3_memoria_esterna import MemoriaEsterna
 
 
 def accuratezza(pred_fn, casi):

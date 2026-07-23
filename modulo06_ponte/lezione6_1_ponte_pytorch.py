@@ -1,13 +1,13 @@
 """
 ==============================================================================
- LEZIONE 25 — IL PONTE: da NumPy a PyTorch (stessa matematica, motore nuovo)
+ LEZIONE 6.1 — IL PONTE: da NumPy a PyTorch (stessa matematica, motore nuovo)
 ==============================================================================
 
 PERCHE' QUESTA LEZIONE (e perche' SOLO ora)
 -------------------------------------------
 Per 24 lezioni il patto e' stato: NumPy puro, ogni gradiente scritto a mano,
 zero magia. Quel patto ha comprato la comprensione. Ma ha un prezzo: il
-NumPy su CPU non scala. Per addestrare un modello VERO (lezione 26) serve
+NumPy su CPU non scala. Per addestrare un modello VERO (lezione 6.2) serve
 un motore con autograd automatico e GPU: PyTorch.
 
 Questa lezione e' il ponte, e ha una regola d'onore: dimostrare che di la'
@@ -22,18 +22,18 @@ COSA CI REGALA PYTORCH (ora che sappiamo cosa c'e' sotto)
    volta per tutte, testato da milioni di persone. Non e' magia: e'
    ESATTAMENTE la nostra classe T, industrializzata.
 2) GPU: lo stesso codice gira su CUDA cambiando UNA riga (.to(device)).
-   Dalla lezione 21 sai anche PERCHE' serve: banda e parallelismo.
+   Dalla lezione 4.5 sai anche PERCHE' serve: banda e parallelismo.
 3) nn.Module, ottimizzatori (Adam gia' pronto: lo abbiamo scritto a mano
-   nella lezione 04!), DataLoader, checkpoint: l'ingegneria attorno.
+   nella lezione 1.4!), DataLoader, checkpoint: l'ingegneria attorno.
 
 IL CONTRATTO DI QUESTA LEZIONE
 ------------------------------
 Reimplementiamo il ModelloAttention del laboratorio in PyTorch, lo
 addestriamo sullo STESSO corpus, e verifichiamo tre cose:
   a) la loss converge allo stesso valore (~0.42: il limite e' l'ambiguita'
-     del corpus, lezione 01, e non dipende dal motore);
+     del corpus, lezione 1.1, e non dipende dal motore);
   b) le predizioni combaciano con la versione NumPy;
-  c) il backward: 40+ righe a mano (lezione 03) vs UNA riga qui.
+  c) il backward: 40+ righe a mano (lezione 1.3) vs UNA riga qui.
 
 NOTA SULL'IDENTITA' DEL LABORATORIO
 -----------------------------------
@@ -108,8 +108,8 @@ if __name__ == "__main__":
         loss = F.cross_entropy(logits, Yt)   # la nostra cross-entropy, pronta
         opt.zero_grad()
         loss.backward()      # <-- QUESTA riga sostituisce ~40 righe di backward
-        opt.step()           #     scritto a mano nella lezione 03. Non e' magia:
-    #                              e' la classe T della lezione 04, industriale.
+        opt.step()           #     scritto a mano nella lezione 1.3. Non e' magia:
+    #                              e' la classe T della lezione 1.4, industriale.
     print(f"    loss finale PyTorch: {loss.item():.4f}")
 
     # --- il contratto: i due motori dicono le stesse cose? -------------------
@@ -138,19 +138,19 @@ if __name__ == "__main__":
     print("\n--- LA LEZIONE ---")
     print(" Stessa matematica, motore diverso, stesse conclusioni. Ora sai")
     print(" leggere ogni riga di PyTorch perche' l'hai gia' scritta a mano:")
-    print(" F.softmax e' la lezione 01, loss.backward() e' la classe T della")
-    print(" lezione 04, torch.optim.Adam e' l'Adam della lezione 04. Il ponte")
-    print(" e' attraversato: la lezione 26 lo usa per un modello VERO.")
+    print(" F.softmax e' la lezione 1.1, loss.backward() e' la classe T della")
+    print(" lezione 1.4, torch.optim.Adam e' l'Adam della lezione 1.4. Il ponte")
+    print(" e' attraversato: la lezione 6.2 lo usa per un modello VERO.")
 
 
 # ==============================================================================
 # ESERCIZI
 # ==============================================================================
 # 1. (base) Sostituisci SGD con torch.optim.Adam(lr=0.02): converge in meno
-#    passi? Confronta con l'Adam scritto a mano nella lezione 04.
+#    passi? Confronta con l'Adam scritto a mano nella lezione 1.4.
 # 2. (medio) Aggiungi device = "cuda" if torch.cuda.is_available() else "cpu"
 #    e sposta modello e dati con .to(device). Su GPU, misura lo speedup a
-#    D=256: perche' a D=16 non si vede? (lezione 21: overhead vs parallelismo)
+#    D=256: perche' a D=16 non si vede? (lezione 4.5: overhead vs parallelismo)
 # 3. (sfida) Fai il gradient check di PyTorch contro la nostra lib: stesso
 #    input, stessi pesi iniziali copiati a mano, UN passo di training per
 #    entrambi, e confronta i gradienti di W. Devono combaciare alla 6a cifra.

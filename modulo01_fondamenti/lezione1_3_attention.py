@@ -1,9 +1,9 @@
 """
 ==============================================================================
- LEZIONE 03 — L'ATTENTION (il cuore dei Transformer)
+ LEZIONE 1.3 — L'ATTENTION (il cuore dei Transformer)
 ==============================================================================
 
-PROBLEMA DI lezione 02: la media pesa tutte le parole uguali. Servono pesi DIVERSI,
+PROBLEMA DI lezione 1.2: la media pesa tutte le parole uguali. Servono pesi DIVERSI,
 e quali contano dipende dalla situazione.
 
 IDEA: il modello calcola per ogni parola del contesto un punteggio di
@@ -61,7 +61,7 @@ if __name__ == "__main__":
 # 1. (base) Stampa i pesi di attention per 3 contesti nuovi: su quali parole
 #    si concentra il modello? C'e' un pattern (verbi vs articoli)?
 # 2. (medio) Azzera Wq (query nulla): cosa succede ai pesi di attention?
-#    (diventano uniformi -> torni alla media della lezione 2!)
+#    (diventano uniformi -> torni alla media della lezione 1.2!)
 # 3. (sfida) Aggiungi una SECONDA testa di attention (dividi D in due meta')
 #    e confronta la loss. E' il primo passo verso il multi-head.
 #

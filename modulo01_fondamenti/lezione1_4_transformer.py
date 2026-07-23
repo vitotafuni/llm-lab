@@ -1,8 +1,8 @@
 """
 ==============================================================================
- LEZIONE 04 — IL MINI-TRANSFORMER COMPLETO
+ LEZIONE 1.4 — IL MINI-TRANSFORMER COMPLETO
 ==============================================================================
-Da lezione 03 (una testa di attention) a un vero blocco Transformer, in piccolo.
+Da lezione 1.3 (una testa di attention) a un vero blocco Transformer, in piccolo.
 
 I QUATTRO INGREDIENTI NUOVI
 ---------------------------

@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 24 — PROTOTIPO: EDITING CHE RESTA SULLA GRIGLIA DI QUANTIZZAZIONE
+ LEZIONE 5.2 — PROTOTIPO: EDITING CHE RESTA SULLA GRIGLIA DI QUANTIZZAZIONE
 ==============================================================================
 
 L'IDEA (l'incrocio che la ricerca ha solo sfiorato)
@@ -72,7 +72,7 @@ def proietta_su_grid(W, scala, bit):
 # --- l'edit di preservazione (MEMIT-like): impone il nuovo, protegge i vecchi
 def edit_preservazione(W, k_new, v_new_target, K0, lam=1.0):
     """ΔW che impone (W+ΔW)·k_new ~ v_new_target preservando l'uscita su K0.
-    Stesso principio di lezione 11 (MEMIT)."""
+    Stesso principio di lezione 2.5 (MEMIT)."""
     D = W.shape[0]
     C = K0 @ K0.T + lam * np.eye(D)
     K1 = k_new.reshape(-1, 1)

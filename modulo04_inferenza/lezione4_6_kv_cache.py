@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 22 — LA KV-CACHE: perche' generare e' veloce e i contesti lunghi
+ LEZIONE 4.6 — LA KV-CACHE: perche' generare e' veloce e i contesti lunghi
                             mangiano memoria
 ==============================================================================
 
@@ -37,7 +37,7 @@ La cache va TENUTA in memoria, e cresce linearmente col contesto:
 
 Per un modello tipo 70B (80 strati, D=8192, fp16) un contesto da 100k token
 costa DECINE di GB di sola cache -- spesso piu' dei pesi quantizzati! Ecco
-il legame con la lezione 17 (conti della memoria) e 21 (banda): il contesto
+il legame con la lezione 4.1 (conti della memoria) e 21 (banda): il contesto
 lungo non e' "gratis", e' un secondo modello da tenere in RAM.
 
 COSA FA QUESTO FILE
@@ -124,7 +124,7 @@ if __name__ == "__main__":
         r = [memoria_kv_GB(strati, Dm, t) for t in (4_000, 32_000, 100_000)]
         print(f"{nome:>22} | {r[0]:>6.1f}GB | {r[1]:>6.1f}GB | {r[2]:>7.1f}GB")
     print("\n  Un 70B con contesto 100k: ~131 GB di SOLA cache, piu' dei pesi")
-    print("  quantizzati a 4 bit (~35 GB, lezione 17)! Il contesto lungo e'")
+    print("  quantizzati a 4 bit (~35 GB, lezione 4.1)! Il contesto lungo e'")
     print("  un secondo modello da tenere in memoria. Per questo esistono")
     print("  tecniche come la quantizzazione della cache e la sliding window.")
 

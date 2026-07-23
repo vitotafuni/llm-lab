@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 20 — A 2 BIT, CIO' CHE CONTA E' DOVE METTI I LIVELLI (non quanti bit usi)
+ LEZIONE 4.4 — A 2 BIT, CIO' CHE CONTA E' DOVE METTI I LIVELLI (non quanti bit usi)
 ==============================================================================
 
 LA DOMANDA NATA DALLA DISCUSSIONE

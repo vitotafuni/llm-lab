@@ -1,18 +1,18 @@
 """
 ==============================================================================
- LEZIONE 27 — EMBEDDINGS: dal modello che predice al modello che rappresenta
+ LEZIONE 2.8 — EMBEDDINGS: dal modello che predice al modello che rappresenta
 ==============================================================================
 
 DUE SIGNIFICATI DI 'EMBEDDING'
 ------------------------------
-Dalla lezione 01 usiamo gli embedding INTERNI: le righe di E, un vettore per
+Dalla lezione 1.1 usiamo gli embedding INTERNI: le righe di E, un vettore per
 token. Ma "embedding" nel mondo reale significa spesso un'altra cosa:
 l'embedding COME PRODOTTO — un testo intero (una frase, un documento) ridotto
 a UN vettore che ne cattura il significato. E' la base della ricerca
 semantica, del clustering e del RAG. Il corso lo cita ovunque e non lo ha mai
 costruito. Questa lezione lo costruisce e chiude il cerchio del RAG.
 
-La lezione 09 (memoria esterna) usa gia' la rappresentazione di contesto come
+La lezione 2.3 (memoria esterna) usa gia' la rappresentazione di contesto come
 chiave, ma non si e' mai chiesta: *e' una buona rappresentazione?* Qui la
 domanda ha una risposta misurabile.
 
@@ -35,7 +35,7 @@ della stessa cosa). Poi:
  B) misura l'anisotropia e mostra che centrare (togliere la media) aiuta;
  C) addestra UNA matrice di proiezione P con obiettivo contrastivo (InfoNCE) e
     misura il guadagno;
- D) rifa' il recupero in stile lezione 09 con gli embedding migliorati:
+ D) rifa' il recupero in stile lezione 2.3 con gli embedding migliorati:
     la qualita' del RAG E' la qualita' dell'embedding.
 ==============================================================================
 """
@@ -204,9 +204,9 @@ if __name__ == "__main__":
     print(f"  coseno medio casuale:  prima {coseno_medio_casuale(M):.3f}  ->  dopo {coseno_medio_casuale(Mp):.3f}")
     print(f"  retrieval top-1:       prima {retrieval_top1(M, LABEL):.2%}  ->  dopo {retrieval_top1(Mp, LABEL):.2%}")
 
-    # === PARTE D — l'aggancio al RAG (lezione 09) ==========================
+    # === PARTE D — l'aggancio al RAG (lezione 2.3) ==========================
     print("\n=== D. RAG: la stessa memoria esterna, con embedding migliori ===")
-    print("La lezione 09 usava la rappresentazione di contesto GREZZA come")
+    print("La lezione 2.3 usava la rappresentazione di contesto GREZZA come")
     print("chiave. La qualita' del recupero E' la qualita' dell'embedding:")
     print(f"  memoria con chiavi grezze     : retrieval {retrieval_top1(M, LABEL):.2%}")
     print(f"  memoria con chiavi proiettate : retrieval {retrieval_top1(Mp, LABEL):.2%}")

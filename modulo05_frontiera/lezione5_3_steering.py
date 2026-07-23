@@ -1,11 +1,11 @@
 """
 ==============================================================================
- LEZIONE 29 — STEERING: pilotare il comportamento dalle attivazioni
+ LEZIONE 5.3 — STEERING: pilotare il comportamento dalle attivazioni
 ==============================================================================
 
 L'IDEA
 ------
-L'editing (lezione 07) modifica i PESI. Lo steering non tocca niente: trova
+L'editing (lezione 2.1) modifica i PESI. Lo steering non tocca niente: trova
 nello spazio delle ATTIVAZIONI la direzione che corrisponde a un concetto e la
 somma alla rappresentazione durante l'inferenza.
    v   = media(rappresentazioni contesti "A") - media(rappresentazioni "B")
@@ -15,12 +15,12 @@ e dosabile con un coefficiente.
 
 TRE AGGANCI COL CORSO
 ---------------------
-- e' l'algebra vettoriale della lezione 01 (re - uomo + donna ~ regina), un
+- e' l'algebra vettoriale della lezione 1.1 (re - uomo + donna ~ regina), un
   livello piu' su: non sugli embedding di token ma sulle rappresentazioni di
   CONTESTO;
 - e' aritmetica di direzioni applicata alle ATTIVAZIONI invece che ai pesi
   (li' si sommano delta di W, qui delta di ctx);
-- e' l'alternativa NON distruttiva all'editing della lezione 07: lo
+- e' l'alternativa NON distruttiva all'editing della lezione 2.1: lo
   confrontiamo esplicitamente (permanente vs temporaneo, globale vs per-inferenza).
 
 RISCHIO ALTO — la nota di metodo del laboratorio
@@ -139,7 +139,7 @@ if __name__ == "__main__":
               f"{spostate:>3}/{len(CTX_CTRL):<8} | {ppl:>10.2f} | "
               f"{ok:>3}/{len(CTX_CTRL):<8}")
 
-    # === PARTE C — confronto con l'editing dei pesi (lezione 07) ===========
+    # === PARTE C — confronto con l'editing dei pesi (lezione 2.1) ===========
     print("\n=== C. STEERING vs EDITING DEI PESI ===")
     # Lo steering aggiunge alfa*v a ctx: logits = (ctx+alfa*v)@W = ctx@W + alfa*(v@W).
     # Cioe' e' equivalente a sommare il bias costante b = alfa*(v@W) ai logits.

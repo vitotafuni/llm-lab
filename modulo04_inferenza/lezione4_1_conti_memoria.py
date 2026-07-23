@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 17 — PERCHE' UN MODELLO DA 200B NON ENTRA IN RAM (i conti della memoria)
+ LEZIONE 4.1 — PERCHE' UN MODELLO DA 200B NON ENTRA IN RAM (i conti della memoria)
 ==============================================================================
 
 LA DOMANDA
@@ -26,7 +26,7 @@ Nessuna GPU consumer ha 372 GB. Ecco perche' "non entra".
 NON E' SOLO IL PESO
 -------------------
 Durante l'USO servono anche:
-   - la KV-cache (cresce con la lunghezza del contesto: la vediamo in lezione 20);
+   - la KV-cache (cresce con la lunghezza del contesto: la vediamo in lezione 4.4);
    - le attivazioni temporanee del forward;
    - overhead del runtime.
 Ma la voce dominante per i modelli grandi sono i PESI. Per questo la prima
@@ -36,11 +36,11 @@ memoria dei pesi per 4 (da ~372 a ~93 GiB): puo' fare la differenza tra
 
 LE TRE FAMIGLIE DI STRATAGEMMI (le esploriamo nei file successivi)
 ------------------------------------------------------------------
-1) QUANTIZZAZIONE  (lezione 18, lezione 19): meno byte per peso. La leva piu' potente.
-2) OFFLOADING      (lezione 20 idea): tieni in VRAM solo gli strati che servono ora,
+1) QUANTIZZAZIONE  (lezione 4.2, lezione 4.3): meno byte per peso. La leva piu' potente.
+2) OFFLOADING      (lezione 4.4 idea): tieni in VRAM solo gli strati che servono ora,
    gli altri su RAM o disco, spostandoli a turno. Lento ma rende POSSIBILE
    l'impossibile.
-3) KV-CACHE mgmt   (lezione 20): durante la generazione la memoria cresce col
+3) KV-CACHE mgmt   (lezione 4.4): durante la generazione la memoria cresce col
    contesto; gestirla e' un capitolo a se'.
 
 QUESTO FILE

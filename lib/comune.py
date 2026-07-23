@@ -5,7 +5,7 @@
 
 A cosa serve questo file
 ------------------------
-Tutti i file lezione 01..lezione 10 usano lo stesso micro-corpus, la stessa tokenizzazione e
+Tutti i file lezione 1.1..lezione 2.4 usano lo stesso micro-corpus, la stessa tokenizzazione e
 le stesse funzioni di base (softmax, costruzione degli esempi, ispezione
 degli embedding). Invece di ricopiarle in ogni file, le mettiamo qui una
 volta sola e le importiamo:

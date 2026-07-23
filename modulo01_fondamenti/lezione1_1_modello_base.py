@@ -1,6 +1,6 @@
 """
 ==============================================================================
- LEZIONE 01 — IL MODELLO BASE (next-token prediction, "bigram")
+ LEZIONE 1.1 — IL MODELLO BASE (next-token prediction, "bigram")
 ==============================================================================
 
 CONCETTO
@@ -17,7 +17,7 @@ finche' sbaglia poco. Quattro ingredienti (uguali nei modelli da miliardi):
 4) TRAINING       : forward -> loss (cross-entropy) -> gradiente -> update,
                     ripetuto. La loss che scende = il modello impara.
 
-"bigram" = guarda SOLO il token precedente (nessun contesto). Lo togliamo in lezione 02.
+"bigram" = guarda SOLO il token precedente (nessun contesto). Lo togliamo in lezione 1.2.
 
 DA OSSERVARE: loss che scende; predizioni sensate; CONCETTI EMERGENTI
 (re~regina, uomo~donna, re-uomo+donna~regina) mai programmati.

@@ -14,7 +14,7 @@ COSA ABBIAMO MESSO DENTRO (apposta)
 -----------------------------------
 1) PIU' "FAMIGLIE" DI FRASI che condividono struttura -> le rappresentazioni
    si somigliano -> l'editing tende a "colare" (collaterale). Mette in
-   difficolta' lezione 07.
+   difficolta' lezione 2.1.
 
 2) FATTI RIPETUTI in forme diverse (parafrasi) -> permette di misurare se un
    metodo GENERALIZZA o solo MEMORIZZA. Es. la capitale espressa come
