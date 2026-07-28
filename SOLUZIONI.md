@@ -163,6 +163,20 @@ il gap D=32->D=8 e' piccolo, quindi il 'teacher assistant' (32->16->8) aggiunge
 poco o nulla rispetto al diretto: il passaggio intermedio aiuta quando il gap
 maestro-studente e' GRANDE (il regime reale). Riportare il numero come viene.
 
+**Lezione 4.8.** (1) Aumentando gli esperti su un corpus cosi' piccolo il
+router non trova abbastanza struttura da separare: il carico si concentra su
+pochi e compaiono esperti quasi morti (carico ~0). E' il motivo per cui il
+numero di esperti non si scala a piacere: servono dati che giustifichino la
+partizione. (2) Il carico si pareggia, ma la loss principale peggiora
+leggermente: stai forzando il router a usare esperti che non avrebbe scelto.
+E' il trade-off reale — si accetta un po' di loss per non sprecare capacita'
+(e, nei sistemi distribuiti, per non saturare una sola GPU). (3) RAM =
+T x byte_per_peso (TUTTI i parametri devono essere residenti); FLOP/token ~
+proporzionali ai soli attivi, cioe' ~T x (k/N) piu' le parti condivise. Per un
+284B con esperti a 2 bit: ~284e9 x 0.25 byte ~ 71 GB per i soli esperti, piu'
+router/shared/embedding in precisione alta e la KV-cache: si arriva
+all'ordine dei ~100 GB dichiarati. Il conto torna.
+
 ## Modulo 5
 
 **Lezione 5.2.** (1) Riproduci: ri-calibrazione totale a 2 bit -> vecchi 0/6.

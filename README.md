@@ -21,7 +21,7 @@ python3 modulo01_fondamenti/lezione1_1_modello_base.py
 ```
 
 **Zero fede richiesta.** Ogni affermazione del corso è verificata da un
-esperimento nel codice. Il badge di CI esegue tutte le 28 lezioni eseguibili a ogni
+esperimento nel codice. Il badge di CI esegue tutte le 29 lezioni eseguibili a ogni
 commit: se è verde, il laboratorio funziona.
 
 ## Perché questo e non (solo) Raschka o Karpathy?
@@ -55,7 +55,7 @@ l'artefatto. Lo stile è laboratorio, non officina.
 | **1 — Fondamenti** | 1.1–1.6 | Come fa un modello a "sapere"? (token, embedding, attention, Transformer, BPE, sampling) |
 | **2 — Conoscenza** | 2.1–2.8 | Come si aggiunge conoscenza senza distruggere la vecchia? (editing, LoRA, RAG, forgetting, MEMIT, embeddings) |
 | **3 — Assistente** | 3.1–3.3 | Perché ChatGPT risponde invece di completare? E perché lo stesso modello rende diverso in prodotti diversi? (SFT, DPO, harness) |
-| **4 — Inferenza** | 4.1–4.7 | Come gira tutto questo su hardware vero? (memoria, quantizzazione, QAT, banda, KV-cache, distillazione) |
+| **4 — Inferenza** | 4.1–4.8 | Come gira tutto questo su hardware vero? (memoria, quantizzazione, QAT, banda, KV-cache, distillazione, MoE) |
 | **5 — Frontiera** | 5.1–5.3 | Dove finisce il noto e comincia la ricerca? (stato dell'arte, quant-aware editing, steering) |
 | **6 — Il ponte** | 6.1–6.2 | Come si passa dal laboratorio a un LLM vero, tuo, senza vincoli? (PyTorch, scaling, il trainer completo) |
 

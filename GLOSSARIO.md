@@ -88,6 +88,12 @@ che e' quello che troverai ovunque nella letteratura.
 - **Soft target**: la distribuzione (morbida) del maestro usata come bersaglio, al posto dell'etichetta secca (one-hot).
 - **Dark knowledge**: l'informazione contenuta nella coda della distribuzione del maestro (quali risposte sbagliate erano plausibili), assente nel one-hot.
 - **Teacher assistant**: la distillazione a tappe (maestro grande -> intermedio -> piccolo) quando il gap e' troppo ampio per un salto diretto.
+- **MoE** (*Mixture of Experts*): architettura in cui una grande matrice e' sostituita da N esperti, di cui solo k lavorano per ogni token (lezione 4.8).
+- **Router / gating**: la piccola rete che decide, token per token, quali esperti attivare; un suo errore manda il token all'esperto sbagliato.
+- **Parametri totali vs attivi**: i primi determinano la MEMORIA (devono essere tutti residenti), i secondi il CALCOLO. Il MoE disaccoppia le due cose.
+- **Top-k routing**: attivare solo i k esperti col gate piu' alto (ri-normalizzando); il pomello qualita'/costo dei MoE.
+- **Esperto morto** (*dead expert*): un esperto che il router non sceglie quasi mai; capacita' sprecata.
+- **Loss di bilanciamento** (*load balancing loss*): termine ausiliario che spinge il router a distribuire il carico fra gli esperti.
 
 ## Frontiera (modulo 5)
 - **Baseline**: il metodo di confronto contro cui si misura una proposta.

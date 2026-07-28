@@ -1,6 +1,6 @@
 # Corso: il mondo LLM da zero, costruendolo
 
-Un corso pratico in 29 lezioni per capire i Large Language Model
+Un corso pratico in 30 lezioni per capire i Large Language Model
 COSTRUENDOLI: ogni concetto e' un file Python eseguibile, in puro NumPy,
 piccolo abbastanza da leggerlo tutto e grande abbastanza da mostrare i
 fenomeni veri (concetti emergenti, forgetting, quantizzazione, harness...).
@@ -59,6 +59,7 @@ arrivano solo dove servono e sono spiegate nell'intestazione di ogni lezione.
 | 4.5 | cpu_gpu | In generazione conta la BANDA, non i core. Dove la CPU basta davvero. |
 | 4.6 | kv_cache | Da quadratico a lineare; e perche' i contesti lunghi mangiano memoria. |
 | 4.7 | distillazione | La quarta via alla compressione: un modello piccolo impara a IMITARE uno grande. La dark knowledge e la temperatura (lezione 1.6). |
+| 4.8 | moe | Mixture of Experts: come un 284B gira su un portatile. Calcolo sparso, memoria densa; il pomello top-k; gli esperti si specializzano — ma per struttura, non per tema. |
 
 ### Modulo 5 — La frontiera
 | # | Lezione | Cosa impari |
